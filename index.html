@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping Details Form</title>
+    <meta name="description" content="Professional shipping and logistics form for package details">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Shipping Details Form</h1>
+            <p>Please fill in all the required information for your shipment</p>
+        </div>
+
+        <div class="form-card">
+            <div class="form-header">
+                <h2>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                    Shipment Information
+                </h2>
+                <p>Enter all the details about your shipment below</p>
+            </div>
+
+            <form id="shippingForm" class="form-content">
+                <!-- Basic Information -->
+                <div class="form-section">
+                    <h3>Basic Information</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="dateTime">Date and Time *</label>
+                            <div class="input-wrapper">
+                                <input type="date" id="dateTime" name="dateTime" required>
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="16" y1="2" x2="16" y2="6"/>
+                                    <line x1="8" y1="2" x2="8" y2="6"/>
+                                    <line x1="3" y1="10" x2="21" y2="10"/>
+                                </svg>
+                            </div>
+                            <span class="error-message" id="dateTimeError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="awb">AWB Number *</label>
+                            <input type="text" id="awb" name="awb" placeholder="Enter AWB number" required>
+                            <span class="error-message" id="awbError"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item Details -->
+                <div class="form-section">
+                    <h3>Item Details</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="itemType">Type of Item *</label>
+                            <select id="itemType" name="itemType" required>
+                                <option value="">Select item type</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="clothing">Clothing</option>
+                                <option value="books">Books</option>
+                                <option value="fragile">Fragile Items</option>
+                                <option value="documents">Documents</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <span class="error-message" id="itemTypeError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="itemName">Item Name *</label>
+                            <input type="text" id="itemName" name="itemName" placeholder="Enter item name" required>
+                            <span class="error-message" id="itemNameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="itemValue">Value of Item *</label>
+                            <input type="text" id="itemValue" name="itemValue" placeholder="Enter item value" required>
+                            <span class="error-message" id="itemValueError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="riskCoverage">Risk Coverage *</label>
+                            <select id="riskCoverage" name="riskCoverage" required>
+                                <option value="">Select risk coverage</option>
+                                <option value="basic">Basic Coverage</option>
+                                <option value="standard">Standard Coverage</option>
+                                <option value="premium">Premium Coverage</option>
+                                <option value="none">No Coverage</option>
+                            </select>
+                            <span class="error-message" id="riskCoverageError"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Package Details -->
+                <div class="form-section">
+                    <h3>Package Details</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="weight">Weight (kg) *</label>
+                            <input type="number" id="weight" name="weight" placeholder="Enter weight" step="0.1" required>
+                            <span class="error-message" id="weightError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="numberOfPacks">Number of Packs *</label>
+                            <input type="number" id="numberOfPacks" name="numberOfPacks" placeholder="Enter number of packs" min="1" required>
+                            <span class="error-message" id="numberOfPacksError"></span>
+                        </div>
+                    </div>
+
+                    <div class="dimensions-section">
+                        <h4>Dimensions (cm)</h4>
+                        <div class="dimensions-grid">
+                            <div class="form-group">
+                                <label for="length">Length *</label>
+                                <input type="number" id="length" name="length" placeholder="Length" step="0.1" required>
+                                <span class="error-message" id="lengthError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="width">Width *</label>
+                                <input type="number" id="width" name="width" placeholder="Width" step="0.1" required>
+                                <span class="error-message" id="widthError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="height">Height *</label>
+                                <input type="number" id="height" name="height" placeholder="Height" step="0.1" required>
+                                <span class="error-message" id="heightError"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shipping & Payment -->
+                <div class="form-section">
+                    <h3>Shipping & Payment</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="mode">
+                                <svg class="label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 18V6a2 2 0 0 0-2-2c-1.1 0-2 .9-2 2v18"/>
+                                    <path d="M4 7h20"/>
+                                </svg>
+                                Shipping Mode *
+                            </label>
+                            <select id="mode" name="mode" required>
+                                <option value="">Select shipping mode</option>
+                                <option value="air">Air Freight</option>
+                                <option value="sea">Sea Freight</option>
+                                <option value="road">Road Transport</option>
+                                <option value="express">Express Delivery</option>
+                            </select>
+                            <span class="error-message" id="modeError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="paymentMode">
+                                <svg class="label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                                    <line x1="1" y1="10" x2="23" y2="10"/>
+                                </svg>
+                                Mode of Payment *
+                            </label>
+                            <select id="paymentMode" name="paymentMode" required>
+                                <option value="">Select payment mode</option>
+                                <option value="cod">Cash on Delivery</option>
+                                <option value="prepaid">Prepaid</option>
+                                <option value="credit">Credit Account</option>
+                                <option value="card">Credit/Debit Card</option>
+                            </select>
+                            <span class="error-message" id="paymentModeError"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="submit-section">
+                    <button type="submit" id="submitBtn" class="submit-btn">
+                        Submit Shipping Details
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div id="successMessage" class="success-toast">
+        <div class="toast-content">
+            <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22,4 12,14.01 9,11.01"/>
+            </svg>
+            <div>
+                <h4>Shipping Details Submitted</h4>
+                <p>Your shipping information has been successfully recorded.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
